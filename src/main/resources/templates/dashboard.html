@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WhatsApp Bot Dashboard</title>
+    <style>
+        :root {
+            --bg: #f0f5ff;
+            --card: #ffffff;
+            --accent: #2d6cdf;
+            --text: #1b2440;
+            --muted: #6a7796;
+            --divider: rgba(17, 27, 71, 0.1);
+            --shadow: 0 25px 45px rgba(29, 60, 122, 0.18);
+        }
+        body {
+            margin: 0;
+            font-family: "Space Grotesk", "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background: radial-gradient(circle at top, #ffffff 10%, #f0f5ff 55%, #dbe6ff);
+            color: var(--text);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+        }
+        /* Soft colorful blobs mimic Apple's blurred glass aesthetic */
+        body::before,
+        body::after {
+            content: "";
+            position: absolute;
+            width: 60vmax;
+            height: 60vmax;
+            background: radial-gradient(circle, rgba(111, 155, 255, 0.55), rgba(255, 255, 255, 0));
+            filter: blur(70px);
+            opacity: 0.8;
+            z-index: 0;
+            pointer-events: none;
+            transform: translate(-30%, -30%);
+        }
+        body::after {
+            background: radial-gradient(circle, rgba(255, 160, 122, 0.5), rgba(255, 255, 255, 0));
+            top: auto;
+            bottom: -20vmax;
+            right: -10vmax;
+            left: auto;
+            transform: translate(0, 0);
+        }
+        .panel {
+            width: min(960px, 100%);
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 28px;
+            padding: 2.5rem;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--divider);
+            backdrop-filter: blur(20px);
+            position: relative;
+            z-index: 1;
+        }
+        h1 {
+            margin: 0 0 1rem;
+            font-size: 2.5rem;
+            color: var(--text);
+        }
+        p.subtitle {
+            margin: 0 0 2rem;
+            color: var(--muted);
+            font-size: 1rem;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-spacing: 0;
+            background: linear-gradient(180deg, rgba(45, 108, 223, 0.06), transparent 65%);
+            border: 1px solid var(--divider);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+        th, td {
+            text-align: left;
+            padding: 0.9rem 0.6rem;
+            color: var(--text);
+        }
+        th {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--muted);
+            border-bottom: 1px solid var(--divider);
+            background: rgba(45, 108, 223, 0.08);
+        }
+        tr {
+            border-bottom: 1px solid var(--divider);
+            transition: background 0.2s ease;
+        }
+        tr:last-child {
+            border-bottom: none;
+        }
+        tr:hover {
+            background: rgba(45, 108, 223, 0.07);
+        }
+        .badge {
+            background: rgba(45, 108, 223, 0.15);
+            color: var(--accent);
+            padding: 0.2rem 0.6rem;
+            border-radius: 999px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: inline-block;
+        }
+        @media (max-width: 720px) {
+            body {
+                padding: 1.5rem;
+            }
+            .panel {
+                padding: 1.5rem;
+            }
+            table, thead, tbody, th, td, tr {
+                display: block;
+            }
+            th {
+                display: none;
+            }
+            tr {
+                margin-bottom: 1.5rem;
+                padding-bottom: 1rem;
+                border-bottom: 1px solid var(--divider);
+            }
+            td {
+                padding: 0.4rem 0;
+            }
+        }
+    </style>
+</head>
+<body>
+<section class="panel">
+    <h1>WhatsApp Bot Activity</h1>
+    <p class="subtitle">Last 10 chatbot interactions update in real-time as new messages arrive.</p>
+    <table>
+        <thead>
+        <tr>
+            <th>Timestamp</th>
+            <th>User</th>
+            <th>Bot</th>
+            <th>Original Message</th>
+            <th>Response</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(interactions)}">
+            <td colspan="5">No interactions recorded yet.</td>
+        </tr>
+        <tr th:each="interaction : ${interactions}">
+            <td th:text="${#temporals.format(interaction.timestamp, 'yyyy-MM-dd HH:mm:ss')}" class="muted"></td>
+            <td><span class="badge" th:text="${interaction.to}"></span></td>
+            <td th:text="${interaction.from}"></td>
+            <td th:text="${interaction.originalMessage}"></td>
+            <td th:text="${interaction.message}"></td>
+        </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

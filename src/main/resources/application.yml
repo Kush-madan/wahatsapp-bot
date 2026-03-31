@@ -1,0 +1,13 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: whatsapp-bot
+
+logging:
+  level:
+    root: INFO
+    com.whatsapp.whatsapp_bot: DEBUG
+  pattern:
+    console: "%d{yyyy-MM-dd HH:mm:ss} %-5level [%thread] %logger - %msg%n"
